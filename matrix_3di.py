@@ -25,8 +25,8 @@ WEIGHTS = [
     [  0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0],  # X
 ]
 
-MATRIX_3DI = {
-    (a, b): WEIGHTS[i][j]
-    for i, a in enumerate(ALPHABET)
-    for j, b in enumerate(ALPHABET)
-}
+# MATRIX_3DI['A', 'C'] looks up the score for 3Di letters A and C
+MATRIX_3DI = {}
+for i in range(len(ALPHABET)):
+    for j in range(len(ALPHABET)):
+        MATRIX_3DI[ALPHABET[i], ALPHABET[j]] = WEIGHTS[i][j]
