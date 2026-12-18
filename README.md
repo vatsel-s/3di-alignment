@@ -2,6 +2,24 @@
 
 Align two protein structures by turning each one into a string of 3Di letters (Foldseek's structural alphabet, computed with `mini3di`) and running Smith-Waterman local alignment on those strings. Scores can come from 3Di alone, amino acids alone (BLOSUM62), or both combined. A circular mode lets the alignment wrap around, so it can find circular permutations. Accuracy is measured against the SISY and RIPC reference alignments.
 
+## Goal
+
+- Proteins with very different sequences can still have the same 3D shape. Sequence alignment often misses these relationships.
+- Structural alignment finds them, but it is usually slower and more complex than sequence alignment.
+- Foldseek [1] showed that a structure can be written as a sequence of 3Di letters, one per residue, which describe the local 3D environment. Two structures can then be compared with ordinary sequence-alignment methods.
+- This project tests that idea with a simple setup: Smith–Waterman local alignment [2] on 3Di strings, amino-acid strings (BLOSUM62 [3]), or both combined.
+- We measure how well each option recovers hand-curated reference alignments from the SISY and RIPC benchmarks [4], and tune the gap penalty and amino-acid weight.
+- RIPC includes circular permutations, where the same parts of a protein appear in a different order. Standard alignment cannot handle these, so we also test a circular version of the alignment.
+
+## References
+
+1. van Kempen M, et al. Fast and accurate protein structure search with Foldseek. *Nat Biotechnol* 42, 243–246 (2024).
+2. Smith TF, Waterman MS. Identification of common molecular subsequences. *J Mol Biol* 147, 195–197 (1981).
+3. Henikoff S, Henikoff JG. Amino acid substitution matrices from protein blocks. *PNAS* 89, 10915–10919 (1992).
+4. Mayr G, Domingues FS, Lackner P. Comparative analysis of protein structure alignments. *BMC Struct Biol* 7, 50 (2007).
+5. mini3di: a NumPy port of the Foldseek 3Di encoder. https://github.com/althonos/mini3di
+6. Cock PJA, et al. Biopython: freely available Python tools for computational molecular biology. *Bioinformatics* 25, 1422–1423 (2009).
+
 ## Setup
 
 ```bash
