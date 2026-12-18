@@ -1,0 +1,7 @@
+# tested with Python 3.14 and these versions
+numpy>=2.5.5
+biopython>=1.89
+mini3di>=0.2.1
+streamlit>=1.68.0
+py3Dmol>=3.0.0
+matplotlib>=3.11.2
